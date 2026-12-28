@@ -1,0 +1,22 @@
+{
+  "encoder": {
+    "ffmpeg": "9.0.2",
+    "libx264": "core 165 r3222 b35605a"
+  },
+  "first_seed": 9001,
+  "shuffle_seed": 140910341816870201562053353191640857557,
+  "clips": {
+    "clip1": {
+      "seed": 9012,
+      "rgb_sha256": "f96eea53afd002bd7c6c337990ab34bab8f6edbf857184b92017097634ae1fc6"
+    },
+    "clip2": {
+      "seed": 9008,
+      "rgb_sha256": "286451e70f9da77246393576fe5f6b4b8c5279ad31ca443463738d2e13b04552"
+    },
+    "clip3": {
+      "seed": 9007,
+      "rgb_sha256": "4d5d74008da312ae6cb41d1d2715f5334a205e5c7cd156a8e4c516eca313b250"
+    }
+  }
+}

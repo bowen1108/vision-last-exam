@@ -14,6 +14,33 @@ the frames from the same motion and load history. The label calculation used
 no image measurements or model predictions. Each clip starts a new batch.
 The display order and die labels were randomized separately from the motion.
 
+## Rebuild from seeds
+
+From the task directory, use a new output folder.
+
+```sh
+python3 authoring/generator/build.py --out ../rebuilt
+python3 authoring/generator/check.py ../rebuilt
+```
+
+[build.py](generator/build.py) tries seeds from 9001 and uses a separate
+seed for clip order and die IDs. Allow about two minutes and 5 GiB of RAM.
+We used Python 3.12.15, NumPy 2.5.5, Pillow 13.0.0, SciPy 1.18.1 and
+FFmpeg 9.0.2. The local rebuild used libx264 core 165 r3222 b35605a.
+
+[check.py](generator/check.py) requires exact JSON values, seeds and
+ordered RGB frame hashes. We computed the [reference hashes](generator/reference.json)
+by rendering the original plans again on 2026-12-28. We did not save
+these hashes during the original build.
+
+Three-thread encoding can give slightly different videos each time.
+Single-pixel differences exceeded our original limit of 48. We replaced
+it using four fresh encodes per clip and all 18 same-input pairs.
+Every decoded frame must reach 37.6 dB PSNR across 8-bit YUV420p samples.
+Mean luma may differ by at most 23 in any matching 8x8 window. We check
+every position. The largest single-sample difference is for reference only.
+The RGB check caught a missing die in one frame that met both video limits.
+
 ## Action record
 
 [events.json](events.json) lists every dip, including those with no change,
