@@ -117,6 +117,6 @@ well 6 and two in well 7. The correct heights are four and three.
 Combining the cases across clips gives 95 wrong inventories and one
 correct inventory. All 96 are distinct.
 
-The [three model trials](model_runs.md) include the answers, grades and
+The [eight model trials](model_runs.md) include the answers, grades and
 final messages. These files are for review. The image copies only
 `environment/assets/` into the workspace.

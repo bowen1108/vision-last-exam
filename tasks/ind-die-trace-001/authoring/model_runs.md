@@ -1,6 +1,8 @@
 # Model trials
 
-GPT-6.3 Astra got **1 of 3** trials right at `xhigh`. Each trial used
+GPT-6.3 Astra got **5 of 8** trials right at `xhigh`. Trials 1 to 3 ran
+first and gave 1 of 3. Trials 4 to 8 were added on 2026-12-28 to measure
+the pass rate better, and gave 4 of 5. The task did not change. Each trial used
 the same three clips. Each answer had to get all three right.
 
 | Trial | Model | Effort | Network | Web searches | Time (s) | Reward | Missed actions | Stated confidence |
@@ -8,18 +10,28 @@ the same three clips. Each answer had to get all three right.
 | 1 | GPT-6.3 Astra | xhigh | Off | 0 | 924.703 | 0 | Both flights | High |
 | 2 | GPT-6.3 Astra | xhigh | Off | 0 | 932.263 | 1 | None in the final replay | High |
 | 3 | GPT-6.3 Astra | xhigh | Off | 0 | 843.257 | 0 | Double pickups in clips 1 and 3, partial drop in clip 1 | High |
+| 4 | GPT-6.3 Astra | xhigh | Off | 0 | 1143.364 | 1 | None in the final answer | High |
+| 5 | GPT-6.3 Astra | xhigh | Off | 0 | 1030.320 | 1 | None in the final answer | High |
+| 6 | GPT-6.3 Astra | xhigh | Off | 0 | 1137.452 | 1 | None in the final answer | High |
+| 7 | GPT-6.3 Astra | xhigh | Off | 0 | 1005.376 | 1 | None in the final answer | High |
+| 8 | GPT-6.3 Astra | xhigh | Off | 0 | 977.009 | 0 | Same as trial 3 | High |
 
 | Trial | Files | What the model was unsure about |
 | --- | --- | --- |
 | 1 | [Answer](trials/trial1/answer.json), [report](trials/trial1/report.json), [final message](trials/trial1/last.md) | Partly hidden nozzle movements |
 | 2 | [Answer](trials/trial2/answer.json), [report](trials/trial2/report.json), [final message](trials/trial2/last.md) | Brief occlusions and motion blur |
 | 3 | [Answer](trials/trial3/answer.json), [report](trials/trial3/report.json), [final message](trials/trial3/last.md) | Brief nozzle occlusion |
+| 4 | [Answer](trials/trial4/answer.json), [report](trials/trial4/report.json), [final message](trials/trial4/last.md) | Brief occlusions, double or single pickups in blurred frames |
+| 5 | [Answer](trials/trial5/answer.json), [report](trials/trial5/report.json), [final message](trials/trial5/last.md) | Brief occlusions and stacked dies |
+| 6 | [Answer](trials/trial6/answer.json), [report](trials/trial6/report.json), [final message](trials/trial6/last.md) | Temporary occlusion during some dips |
+| 7 | [Answer](trials/trial7/answer.json), [report](trials/trial7/report.json), [final message](trials/trial7/last.md) | Brief occlusions and motion blur |
+| 8 | [Answer](trials/trial8/answer.json), [report](trials/trial8/report.json), [final message](trials/trial8/last.md) | Temporarily hidden nozzles |
 
 ## Isolation
 
 Each trial started a fresh session in a separate empty directory. It got
 the instructions, the three videos, the starting inventories and the
-machine geometry. The file hashes matched in all three trials. The time
+machine geometry. The file hashes matched in all eight trials. The time
 limit was 90 minutes. Web search and memory were off.
 
 The sandbox allowed local Python, image tools and work files. Before the
@@ -35,6 +47,9 @@ commands. The first set the load for head L to two in `assign.py` (line
 `verify.py` (lines 433 and 438). The slashes in the edit patterns triggered
 the flags. Both commands exited normally. Neither read a file outside
 the work directory.
+
+The audit also flagged seven commands in trials 4 to 7. They edited or read
+files in the work directory. None read a file outside it.
 
 ## What the logs show
 
@@ -89,6 +104,12 @@ The code saved full frames `f1172` in clip 1 and `f2150` in clip 3
 1219 to 1225 and 1235 to 1241, on either side of the partial drop
 (lines 94 and 162). It sampled the right times but missed the extra layer.
 
+### Trials 4 to 8
+
+Trials 4 to 7 gave the right final state. Trial 8 gave the same wrong
+answer as trial 3. Its final message lists both flights, the hand tool
+and the turn, but no double pickup.
+
 ## How the failures were checked
 
 The check used [replay.py](replay.py) with the [starting stacks](../environment/assets/start.json)
@@ -102,9 +123,14 @@ missed double pickup as a single pickup.
 | 1 | 71 | 81 | - | 67/72 | 6/6 |
 | 2 | - | - | - | 72/72 | 6/6 |
 | 3 | 72, 76 | - | 137 | 65/72 | 6/6 |
+| 4 | - | - | - | 72/72 | 6/6 |
+| 5 | - | - | - | 72/72 | 6/6 |
+| 6 | - | - | - | 72/72 | 6/6 |
+| 7 | - | - | - | 72/72 | 6/6 |
+| 8 | 72, 76 | - | 137 | 65/72 | 6/6 |
 
 A script compared all 96 possible replays under those rules. Exactly one matched
 each submission. With the omissions above, **all 72 ordered stacks and all
 six nozzle values** matched each answer, ID by ID. The full replay matched
-[the key](../tests/gt.json). Both failed submissions were valid and
-finished within the time limit. The judge reported `wrong_state` for both.
+[the key](../tests/gt.json). All three failed submissions were valid and
+finished within the time limit. The judge reported `wrong_state` for each.
